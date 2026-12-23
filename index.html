@@ -449,7 +449,6 @@ footer { background: var(--dark); color: var(--dark-fg); padding: 50px 0 20px; m
           <div class="prefs">
             <label><input type="checkbox" id="pNew" checked> المنتجات الجديدة</label>
             <label><input type="checkbox" id="pPrice" checked> تغيّر الأسعار</label>
-            <label><input type="checkbox" id="pOrder" checked> حالة الطلبات</label>
           </div>
           <div class="notif-list" id="notifList"></div>
           <div class="dd-foot"><button class="link-btn" id="clearNotes" type="button">امسح الكل</button></div>
@@ -1039,7 +1038,6 @@ function renderDrawer() {
     const del = el("button", "delete-item"); del.type = "button"; del.setAttribute("aria-label", "احذف");
     del.append(icon("trash"));
     del.addEventListener("click", function () { delete state.cart[x.p.id]; renderDrawer(); renderProducts(); });
-    row.append(thumb, det, del);
     box.append(row);
   });
   $("cartTotal").textContent = money(subtotal());
@@ -1286,7 +1284,6 @@ $("bellBtn").addEventListener("click", function (e) { e.stopPropagation(); toggl
 document.addEventListener("click", function (e) { if (!e.target.closest(".menu-wrap")) closeMenus(); });
 $("pNew").addEventListener("change", function (e) { state.prefs.new = e.target.checked; renderNotifs(); });
 $("pPrice").addEventListener("change", function (e) { state.prefs.price = e.target.checked; renderNotifs(); });
-$("pOrder").addEventListener("change", function (e) { state.prefs.order = e.target.checked; renderNotifs(); });
 $("clearNotes").addEventListener("click", function () { state.notes = []; renderNotifs(); });
 
 $("openCartBtn").addEventListener("click", function () { renderDrawer(); $("cartOverlay").classList.add("active"); });
